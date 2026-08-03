@@ -1,0 +1,185 @@
+<mujoco model="panda scene">
+  <compiler meshdir="assets" />
+  <include file="panda_torque_control.xml"/>
+  <statistic center="0.3 0 0.4" extent="1"/>
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="120" elevation="-20"/>
+  </visual>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" name="groundplane" builtin="flat" mark="edge" rgb1="0.55 0.35 0.2" rgb2="0.45 0.28 0.15" markrgb="0.6 0.4 0.25" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="20 20" reflectance="0.1"/>
+    <material name="foam" rgba="0.95 0.55 0.15 1"/>
+	<mesh name="foam_cube_convex_0" file="convex_parts/foam_cube_convex_0.stl"/>
+	<mesh name="foam_cube_convex_1" file="convex_parts/foam_cube_convex_1.stl"/>
+	<mesh name="foam_cube_convex_2" file="convex_parts/foam_cube_convex_2.stl"/>
+	<mesh name="foam_cube_convex_3" file="convex_parts/foam_cube_convex_3.stl"/>
+	<mesh name="foam_cube_convex_4" file="convex_parts/foam_cube_convex_4.stl"/>
+	<mesh name="foam_cube_convex_5" file="convex_parts/foam_cube_convex_5.stl"/>
+	<mesh name="foam_cube_convex_6" file="convex_parts/foam_cube_convex_6.stl"/>
+	<mesh name="foam_cube_convex_7" file="convex_parts/foam_cube_convex_7.stl"/>
+	<mesh name="foam_cube_convex_8" file="convex_parts/foam_cube_convex_8.stl"/>
+	<mesh name="foam_cube_convex_9" file="convex_parts/foam_cube_convex_9.stl"/>
+	<mesh name="foam_cube_convex_10" file="convex_parts/foam_cube_convex_10.stl"/>
+	<mesh name="foam_cube_convex_11" file="convex_parts/foam_cube_convex_11.stl"/>
+	<mesh name="foam_cube_convex_12" file="convex_parts/foam_cube_convex_12.stl"/>
+	<mesh name="foam_cube_convex_13" file="convex_parts/foam_cube_convex_13.stl"/>
+	<mesh name="foam_cube_convex_14" file="convex_parts/foam_cube_convex_14.stl"/>
+	<mesh name="foam_cube_convex_15" file="convex_parts/foam_cube_convex_15.stl"/>
+	<mesh name="foam_cube_convex_16" file="convex_parts/foam_cube_convex_16.stl"/>
+	<mesh name="foam_cube_convex_17" file="convex_parts/foam_cube_convex_17.stl"/>
+	<mesh name="foam_cube_convex_18" file="convex_parts/foam_cube_convex_18.stl"/>
+	<mesh name="foam_cube_convex_19" file="convex_parts/foam_cube_convex_19.stl"/>
+	<mesh name="foam_cube_convex_20" file="convex_parts/foam_cube_convex_20.stl"/>
+	<mesh name="foam_cube_convex_21" file="convex_parts/foam_cube_convex_21.stl"/>
+	<mesh name="foam_cube_convex_22" file="convex_parts/foam_cube_convex_22.stl"/>
+	<mesh name="foam_cube_convex_23" file="convex_parts/foam_cube_convex_23.stl"/>
+	<mesh name="foam_cube_convex_24" file="convex_parts/foam_cube_convex_24.stl"/>
+	<mesh name="foam_cube_convex_25" file="convex_parts/foam_cube_convex_25.stl"/>
+	<mesh name="foam_cube_convex_26" file="convex_parts/foam_cube_convex_26.stl"/>
+	<mesh name="foam_cube_convex_27" file="convex_parts/foam_cube_convex_27.stl"/>
+	<mesh name="foam_cube_convex_28" file="convex_parts/foam_cube_convex_28.stl"/>
+	<mesh name="foam_cube_convex_29" file="convex_parts/foam_cube_convex_29.stl"/>
+	<mesh name="foam_cube_convex_30" file="convex_parts/foam_cube_convex_30.stl"/>
+	<mesh name="foam_cube_convex_31" file="convex_parts/foam_cube_convex_31.stl"/>
+	<mesh name="foam_cube_convex_32" file="convex_parts/foam_cube_convex_32.stl"/>
+	<mesh name="foam_cube_convex_33" file="convex_parts/foam_cube_convex_33.stl"/>
+	<mesh name="foam_cube_convex_34" file="convex_parts/foam_cube_convex_34.stl"/>
+	<mesh name="foam_cube_convex_35" file="convex_parts/foam_cube_convex_35.stl"/>
+	<mesh name="foam_cube_convex_36" file="convex_parts/foam_cube_convex_36.stl"/>
+	<mesh name="foam_cube_convex_37" file="convex_parts/foam_cube_convex_37.stl"/>
+	<mesh name="foam_cube_convex_38" file="convex_parts/foam_cube_convex_38.stl"/>
+	<mesh name="foam_cube_convex_39" file="convex_parts/foam_cube_convex_39.stl"/>
+	<mesh name="foam_cube_convex_40" file="convex_parts/foam_cube_convex_40.stl"/>
+	<mesh name="foam_cube_convex_41" file="convex_parts/foam_cube_convex_41.stl"/>
+	<mesh name="foam_cube_convex_42" file="convex_parts/foam_cube_convex_42.stl"/>
+	<mesh name="foam_cube_convex_43" file="convex_parts/foam_cube_convex_43.stl"/>
+	<mesh name="foam_cube_convex_44" file="convex_parts/foam_cube_convex_44.stl"/>
+	<mesh name="foam_cube_convex_45" file="convex_parts/foam_cube_convex_45.stl"/>
+	<mesh name="foam_cube_convex_46" file="convex_parts/foam_cube_convex_46.stl"/>
+	<mesh name="foam_cube_convex_47" file="convex_parts/foam_cube_convex_47.stl"/>
+	<mesh name="foam_cube_convex_48" file="convex_parts/foam_cube_convex_48.stl"/>
+	<mesh name="foam_cube_convex_49" file="convex_parts/foam_cube_convex_49.stl"/>
+	<mesh name="foam_cube_convex_50" file="convex_parts/foam_cube_convex_50.stl"/>
+	<mesh name="foam_cube_convex_51" file="convex_parts/foam_cube_convex_51.stl"/>
+	<mesh name="foam_cube_convex_52" file="convex_parts/foam_cube_convex_52.stl"/>
+	<mesh name="foam_cube_convex_53" file="convex_parts/foam_cube_convex_53.stl"/>
+	<mesh name="foam_cube_convex_54" file="convex_parts/foam_cube_convex_54.stl"/>
+	<mesh name="foam_cube_convex_55" file="convex_parts/foam_cube_convex_55.stl"/>
+  </asset>
+
+  <default>
+
+	<default class="foam_cube">
+	    <geom type="mesh"
+		  rgba="0.5 0.5 0.55 1"
+		  density="100"
+		  condim="3"
+		  friction="0.6"
+		  solref="0.002 1"
+		  solimp="0.7 0.95 0.003 0.5 2"
+		  priority="4"
+		  margin="0.0002"/>
+	</default>
+	
+	<default class="foam_cylinder">
+		<geom type="cylinder"
+		size="0.0108 0.05"
+		rgba="0.5 0.5 0.55 1"
+		density="100"
+		condim="3"
+		friction="0.6"
+		solref="0.002 1"
+		solimp="0.7 0.95 0.003 0.5 2"
+		priority="4"
+		margin="0.0002"/>
+	</default>
+	
+  </default>
+
+  <worldbody>
+    <camera name="teleop_camera" pos="0.1 0.0 0.3" xyaxes="0 -1 0  0.5 0 0.866" fovy="80"/> 
+    
+    <light pos="0 0 1.5" dir="0 0 -1" directional="true"/>
+    
+	<geom name="floor" size="1 0.5 0.05" type="plane" material="groundplane" pos="0 0 -0.1"
+	      friction="1.0 0.005 0.0001"
+	      solref="0.002 1"
+	      solimp="0.6 0.95 0.003 0.5 2"
+	      priority="2"
+	      margin="0.0002"/>
+
+    <!-- Stack 1: starts at pos="0.4 -0.1 0.05" -->
+    <body name="foam_cube_1_1" pos="0.4 -0.15 0.067">
+      <freejoint name="foam_cube_1_1_joint"/>
+      <geom name="foam_cube_1_1_geom_0" class="foam_cube" mesh="foam_cube_convex_0"/>
+      <geom name="foam_cube_1_1_geom_1" class="foam_cube" mesh="foam_cube_convex_1"/>
+      <geom name="foam_cube_1_1_geom_2" class="foam_cube" mesh="foam_cube_convex_2"/>
+      <geom name="foam_cube_1_1_geom_3" class="foam_cube" mesh="foam_cube_convex_3"/>
+      <geom name="foam_cube_1_1_geom_4" class="foam_cube" mesh="foam_cube_convex_4"/>
+      <geom name="foam_cube_1_1_geom_5" class="foam_cube" mesh="foam_cube_convex_5"/>
+      <geom name="foam_cube_1_1_geom_6" class="foam_cube" mesh="foam_cube_convex_6"/>
+      <geom name="foam_cube_1_1_geom_7" class="foam_cube" mesh="foam_cube_convex_7"/>
+      <geom name="foam_cube_1_1_geom_8" class="foam_cube" mesh="foam_cube_convex_8"/>
+      <geom name="foam_cube_1_1_geom_9" class="foam_cube" mesh="foam_cube_convex_9"/>
+      <geom name="foam_cube_1_1_geom_10" class="foam_cube" mesh="foam_cube_convex_10"/>
+      <geom name="foam_cube_1_1_geom_11" class="foam_cube" mesh="foam_cube_convex_11"/>
+      <geom name="foam_cube_1_1_geom_12" class="foam_cube" mesh="foam_cube_convex_12"/>
+      <geom name="foam_cube_1_1_geom_13" class="foam_cube" mesh="foam_cube_convex_13"/>
+      <geom name="foam_cube_1_1_geom_14" class="foam_cube" mesh="foam_cube_convex_14"/>
+      <geom name="foam_cube_1_1_geom_15" class="foam_cube" mesh="foam_cube_convex_15"/>
+      <geom name="foam_cube_1_1_geom_16" class="foam_cube" mesh="foam_cube_convex_16"/>
+      <geom name="foam_cube_1_1_geom_17" class="foam_cube" mesh="foam_cube_convex_17"/>
+      <geom name="foam_cube_1_1_geom_18" class="foam_cube" mesh="foam_cube_convex_18"/>
+      <geom name="foam_cube_1_1_geom_19" class="foam_cube" mesh="foam_cube_convex_19"/>
+      <geom name="foam_cube_1_1_geom_20" class="foam_cube" mesh="foam_cube_convex_20"/>
+      <geom name="foam_cube_1_1_geom_21" class="foam_cube" mesh="foam_cube_convex_21"/>
+      <geom name="foam_cube_1_1_geom_22" class="foam_cube" mesh="foam_cube_convex_22"/>
+      <geom name="foam_cube_1_1_geom_23" class="foam_cube" mesh="foam_cube_convex_23"/>
+      <geom name="foam_cube_1_1_geom_24" class="foam_cube" mesh="foam_cube_convex_24"/>
+      <geom name="foam_cube_1_1_geom_25" class="foam_cube" mesh="foam_cube_convex_25"/>
+      <geom name="foam_cube_1_1_geom_26" class="foam_cube" mesh="foam_cube_convex_26"/>
+      <geom name="foam_cube_1_1_geom_27" class="foam_cube" mesh="foam_cube_convex_27"/>
+      <geom name="foam_cube_1_1_geom_28" class="foam_cube" mesh="foam_cube_convex_28"/>
+      <geom name="foam_cube_1_1_geom_29" class="foam_cube" mesh="foam_cube_convex_29"/>
+      <geom name="foam_cube_1_1_geom_30" class="foam_cube" mesh="foam_cube_convex_30"/>
+      <geom name="foam_cube_1_1_geom_31" class="foam_cube" mesh="foam_cube_convex_31"/>
+      <geom name="foam_cube_1_1_geom_32" class="foam_cube" mesh="foam_cube_convex_32"/>
+      <geom name="foam_cube_1_1_geom_33" class="foam_cube" mesh="foam_cube_convex_33"/>
+      <geom name="foam_cube_1_1_geom_34" class="foam_cube" mesh="foam_cube_convex_34"/>
+      <geom name="foam_cube_1_1_geom_35" class="foam_cube" mesh="foam_cube_convex_35"/>
+      <geom name="foam_cube_1_1_geom_36" class="foam_cube" mesh="foam_cube_convex_36"/>
+      <geom name="foam_cube_1_1_geom_37" class="foam_cube" mesh="foam_cube_convex_37"/>
+      <geom name="foam_cube_1_1_geom_38" class="foam_cube" mesh="foam_cube_convex_38"/>
+      <geom name="foam_cube_1_1_geom_39" class="foam_cube" mesh="foam_cube_convex_39"/>
+      <geom name="foam_cube_1_1_geom_40" class="foam_cube" mesh="foam_cube_convex_40"/>
+      <geom name="foam_cube_1_1_geom_41" class="foam_cube" mesh="foam_cube_convex_41"/>
+      <geom name="foam_cube_1_1_geom_42" class="foam_cube" mesh="foam_cube_convex_42"/>
+      <geom name="foam_cube_1_1_geom_43" class="foam_cube" mesh="foam_cube_convex_43"/>
+      <geom name="foam_cube_1_1_geom_44" class="foam_cube" mesh="foam_cube_convex_44"/>
+      <geom name="foam_cube_1_1_geom_45" class="foam_cube" mesh="foam_cube_convex_45"/>
+      <geom name="foam_cube_1_1_geom_46" class="foam_cube" mesh="foam_cube_convex_46"/>
+      <geom name="foam_cube_1_1_geom_47" class="foam_cube" mesh="foam_cube_convex_47"/>
+      <geom name="foam_cube_1_1_geom_48" class="foam_cube" mesh="foam_cube_convex_48"/>
+      <geom name="foam_cube_1_1_geom_49" class="foam_cube" mesh="foam_cube_convex_49"/>
+      <geom name="foam_cube_1_1_geom_50" class="foam_cube" mesh="foam_cube_convex_50"/>
+      <geom name="foam_cube_1_1_geom_51" class="foam_cube" mesh="foam_cube_convex_51"/>
+      <geom name="foam_cube_1_1_geom_52" class="foam_cube" mesh="foam_cube_convex_52"/>
+      <geom name="foam_cube_1_1_geom_53" class="foam_cube" mesh="foam_cube_convex_53"/>
+      <geom name="foam_cube_1_1_geom_54" class="foam_cube" mesh="foam_cube_convex_54"/>
+      <geom name="foam_cube_1_1_geom_55" class="foam_cube" mesh="foam_cube_convex_55"/>
+    </body>
+
+    <body name="foam_cylinder"
+          pos="0.4 -0.15 0.15">
+
+        <freejoint name="foam_cylinder_joint"/>
+
+        <geom name="foam_cylinder_geom"
+              class="foam_cylinder"/>
+    </body>
+
+  </worldbody>
+</mujoco>

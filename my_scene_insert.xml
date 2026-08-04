@@ -158,13 +158,14 @@
 		  margin="0.0002"/>
 	</default>
 	
+	<!-- or size 0.011185-->
 	<default class="foam_cylinder">
 		<geom type="cylinder"
-		size="0.0112 0.05"
+		size="0.0112 0.05" 
 		rgba="0.5 0.5 0.55 1"
 		density="100"
 		condim="3"
-		friction="1"
+		friction="3"
 		solref="0.0025 1"
 		solimp="0.95 0.999 0.001 0.1 1"
 	        priority="1"/>
@@ -191,11 +192,10 @@
     <light pos="0 0 1.5" dir="0 0 -1" directional="true"/>
     
 	<geom name="floor" size="1 0.5 0.05" type="plane" material="groundplane" pos="0 0 0"
-	      friction="1.0 0.005 0.0001"
-	      solref="0.002 1"
-	      solimp="0.6 0.95 0.003 0.5 2"
-	      priority="2"
-	      margin="0.0002"/>
+	      friction="0.5 0.005 0.0001"
+		solref="0.0025 1"
+		solimp="0.99 0.999 0.001 0.1 6"
+	      priority="4" margin="0.0002"/>
 
     <!-- Stack 1: starts at pos="0.4 -0.1 0.05" -->
     <body name="foam_cube_1_1" pos="0.4 -0.15 0.067">

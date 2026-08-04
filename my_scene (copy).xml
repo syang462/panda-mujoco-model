@@ -1,0 +1,167 @@
+<mujoco model="panda scene">
+  <compiler meshdir="assets"/>
+  <include file="panda_torque_control.xml"/>
+  <statistic center="0.3 0 0.4" extent="1"/>
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="120" elevation="-20"/>
+  </visual>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" name="groundplane" builtin="flat" mark="edge" rgb1="0.55 0.35 0.2" rgb2="0.45 0.28 0.15" markrgb="0.6 0.4 0.25" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="20 20" reflectance="0.1"/>
+    <material name="foam" rgba="0.95 0.55 0.15 1"/>
+    <mesh name="foam_cube_mesh" file="foam_cube.stl"/>
+  </asset>
+
+  <default>
+
+    <default class="foam_cube_v2">
+	  <geom type="box" size="0.025 0.025 0.0165" material="foam"
+		friction="1.0 0.01 0.0001"
+		condim="4"
+		solimp="0.75 0.99 0.0001"
+		solref="0.03 1"/>
+    </default>
+   <default class="foam_cube_custom">
+	  <geom type="box" size="0.2 0.05 0.0165" rgba="0.5 0.5 0.55 1"
+		density="100"
+		condim="3"
+		friction="1.5 .03 .003"
+		solref="0.002 1"
+		solimp="0.9 0.999 0.0001"
+	        priority="1"
+		margin="0.0002"/>
+    </default>
+
+	<default class="foam_cube">
+	    <geom type="mesh"
+		  mesh="foam_cube_mesh"
+		  rgba="0.5 0.5 0.55 1"
+		  density="100"
+		  condim="3"
+		  friction="1"
+		  solref="0.002 1"
+		  solimp="0.5 0.999 0.001"
+		  priority="1"
+		  margin="0.0002"/>
+	</default>
+
+	<!-- ============ Block color palette ============ -->
+	<!-- Pick a color by setting a block's class to one of:
+	     orange, yellow, red, purple, green.
+	     To tweak a color's shade, edit its rgba below. -->
+	<default class="orange">
+	    <geom type="mesh"
+		  mesh="foam_cube_mesh"
+		  rgba="1.0 0.55 0.1 1"
+		  density="100"
+		  condim="3"
+		friction="1.5 .03 .003"
+		solref="0.002 1"
+		solimp="0.9 0.999 0.0001"
+	        priority="1"
+		margin="0.0002"/>
+
+	</default>
+	<default class="yellow">
+	    <geom type="mesh"
+		  mesh="foam_cube_mesh"
+		  rgba="1.0 0.85 0.1 1"
+		  density="100"
+		  condim="3"
+		  friction="1"
+		  solref="0.002 1"
+		  solimp="0.9 0.999 0.0001"
+		  priority="1"
+		  margin="0.0002"/>
+	</default>
+	<default class="red">
+	    <geom type="mesh"
+		  mesh="foam_cube_mesh"
+		  rgba="0.9 0.15 0.15 1"
+		  density="100"
+		  condim="3"
+		  friction="1.5 .03 .003"
+		  solref="0.002 1"
+		  solimp="0.9 0.999 0.0001"
+		  priority="1"
+		  margin="0.0002"/>
+	</default>
+	<default class="purple">
+	    <geom type="mesh"
+		  mesh="foam_cube_mesh"
+		  rgba="0.6 0.2 0.8 1"
+		  density="100"
+		  condim="3"
+		  friction="1.5 .03 .003"
+		  solref="0.002 1"
+		  solimp="0.9 0.999 0.0001"
+		  priority="1"
+		  margin="0.0002"/>
+	</default>
+	<default class="green">
+	    <geom type="mesh"
+		  mesh="foam_cube_mesh"
+		  rgba="0.15 0.75 0.25 1"
+		  density="100"
+		  condim="3"
+		  friction="1.5 .03 .003"
+		  solref="0.002 1"
+		  solimp="0.9 0.999 0.0001"
+		  priority="1"
+		  margin="0.0002"/>
+	</default>
+	
+  </default>
+
+  <worldbody>
+  
+    <camera name="teleop_camera" pos="0.1 0.0 0.3" xyaxes="0 -1 0  0.5 0 0.866" fovy="80"/> 
+    
+    <light pos="0 0 1.5" dir="0 0 -1" directional="true"/>
+    
+    
+	<geom name="floor" size="1 0.5 0.05" type="plane" material="groundplane" 
+	      friction="1.0 0.005 0.0001"
+	      solref="0.002 1"
+	      solimp="0.6 0.95 0.003 0.5 2"
+	      priority="2"
+	      margin="0.0002"/>
+
+	<!-- Green center line down the middle of the table (along x axis, y=0).
+	     contype/conaffinity=0 so it is purely visual and never collides. -->
+	<geom name="center_line" type="box" size="1 0.004 0.001" 
+	      friction="1.0 0.005 0.0001"
+	      solref="0.002 1"
+	      solimp="0.6 0.95 0.003 0.5 2"
+	      priority="2"
+	      rgba="0.1 0.85 0.2 1" />
+	
+    <!-- Stack 1: starts at pos="0.4 -0.1 0.05" -->
+   <body name="foam_cube_lower" pos="0.405 0.15 0.0165">
+      <freejoint name="foam_cube_lower_joint"/>
+      <geom name="foam_cube_lower_geom" class="foam_cube_custom"/>
+    </body>
+    
+    <body name="foam_cube_1_1" pos="0.30 0.15 0.05">
+      <freejoint name="foam_cube_1_1_joint"/>
+      <geom name="foam_cube_1_1_geom" class="orange"/>
+    </body>
+    <body name="foam_cube_1_2" pos="0.37 0.15 0.05">
+      <freejoint name="foam_cube_1_2_joint"/>
+      <geom name="foam_cube_1_2_geom" class="orange"/>
+    </body>
+
+    <!-- Stack 2: starts at pos="0.4 0.1 0.05" -->
+    <body name="foam_cube_2_1" pos="0.44 0.15 0.05">
+      <freejoint name="foam_cube_2_1_joint"/>
+      <geom name="foam_cube_2_1_geom" class="orange"/>
+    </body>
+    <body name="foam_cube_2_2" pos="0.51 0.15 0.05">
+      <freejoint name="foam_cube_2_2_joint"/>
+      <geom name="foam_cube_2_2_geom" class="orange"/>
+    </body>
+  </worldbody>
+</mujoco>
